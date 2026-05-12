@@ -1,0 +1,107 @@
+===== semantic1.txt =====
+   1  // Variable Initialization Mismatch
+   2
+   3  function main returns integer;
+   4      value: integer is 'A';
+Semantic Error, Type Mismatch on Variable Initialization
+   5  begin
+   6      1;
+   7  end;
+Lexical Errors 0
+Syntax Errors 0
+Semantic Errors 1
+
+===== semantic2.txt =====
+   1  // When Types Mismatch
+   2
+   3  function main returns integer;
+   4  begin
+   5      when 2 < 1, 1 : 'a';
+Semantic Error, When Types Mismatch
+   6  end;
+Lexical Errors 0
+Syntax Errors 0
+Semantic Errors 1
+
+===== semantic3.txt =====
+   1  // Non Integer Switch Expression
+   2
+   3  function main returns integer;
+   4      b: character is 'A';
+   5  begin
+   6      switch b is
+Semantic Error, Undeclared Scalar switch
+Syntax Error, syntax error
+   7          case 1 => 2;
+   8          case 2 => 4;
+Semantic Error, Undeclared Scalar case
+   9          others => 6;
+Semantic Error, Undeclared Scalar others
+  10      endswitch;
+Semantic Error, Undeclared Scalar endswitch
+  11  end;
+Lexical Errors 0
+Syntax Errors 1
+Semantic Errors 4
+
+===== semantic4.txt =====
+   1  // Case Types Mismatch
+   2
+   3  function main returns integer;
+   4      b: character is 'b';
+   5  begin
+   6      switch 1 is
+Semantic Error, Undeclared Scalar switch
+Syntax Error, syntax error
+   7          case 1 => 2;
+   8          case 2 => b;
+Semantic Error, Undeclared Scalar case
+   9          others => 6;
+Semantic Error, Undeclared Scalar others
+  10      endswitch;
+Semantic Error, Undeclared Scalar endswitch
+  11  end;
+Lexical Errors 0
+Syntax Errors 1
+Semantic Errors 4
+
+===== semantic5.txt =====
+   1  // Using Character Variable with Arithmetic Operator
+   2
+   3  function main returns integer;
+   4      b: character is 'b';
+   5  begin
+   6      b + 10;
+Semantic Error, Numeric Type Required
+   7  end;
+Lexical Errors 0
+Syntax Errors 0
+Semantic Errors 1
+
+===== semantic6.txt =====
+   1  // Undeclared Scalar Variable
+   2
+   3  function main returns integer;
+   4  begin
+   5      2 * b + 3;
+Semantic Error, Undeclared Scalar b
+Semantic Error, Numeric Type Required
+Semantic Error, Numeric Type Required
+   6  end;
+Lexical Errors 0
+Syntax Errors 0
+Semantic Errors 3
+
+===== semantic7.txt =====
+   1  // Undeclared List Variable
+   2
+   3  function main returns integer;
+   4  begin
+   5      primes(1) + 1;
+Semantic Error, Undeclared List primes
+Semantic Error, Numeric Type Required
+   6  end;
+Lexical Errors 0
+Syntax Errors 0
+Semantic Errors 2
+
